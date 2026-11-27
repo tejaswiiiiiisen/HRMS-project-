@@ -64,16 +64,16 @@ export default function EmployeeFilters({ filters, onFilterChange }: EmployeeFil
     const { data: dynamicRolesList } = useDynamicRoles();
     const { data: dynamicDeptsList } = useDynamicDepartments();
 
-    const rawDepartments = dynamicDeptsList?.map((d: any) => d.name) || companySettings?.departments || ['HR', 'Engineering', 'Marketing', 'Sales', 'Finance'];
-    const uniqueDeptNames = Array.from(new Set(rawDepartments.map((d: string) => String(d).trim()))).filter(Boolean);
+    const rawDepartments: string[] = dynamicDeptsList?.map((d: any) => String(d.name || '')) || companySettings?.departments || ['HR', 'Engineering', 'Marketing', 'Sales', 'Finance'];
+    const uniqueDeptNames: string[] = Array.from(new Set<string>(rawDepartments.map((d: string) => String(d).trim()))).filter(Boolean);
     const departments = uniqueDeptNames.map((d: string) => ({
         label: d,
         value: d
     }));
 
-    const rawRoles = dynamicRolesList?.map((r: any) => r.name) || companySettings?.roles || ['employee', 'manager', 'hr', 'admin'];
-    const uniqueRoleNames = Array.from(new Set(rawRoles.map((r: string) => String(r).trim().toLowerCase())))
-        .filter((r: string) => r && r !== 'superadmin');
+    const rawRoles: string[] = dynamicRolesList?.map((r: any) => String(r.name || '')) || companySettings?.roles || ['employee', 'manager', 'hr', 'admin'];
+    const uniqueRoleNames: string[] = Array.from(new Set<string>(rawRoles.map((r: string) => String(r).trim().toLowerCase())))
+        .filter((r: string) => Boolean(r && r !== 'superadmin'));
     const roles = uniqueRoleNames.map((r: string) => ({
         label: r.charAt(0).toUpperCase() + r.slice(1),
         value: r

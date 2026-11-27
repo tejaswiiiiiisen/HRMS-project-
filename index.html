@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRMS Enterprise Portal | Human Resource Management System</title>
+  <meta name="description" content="Next-Generation Enterprise HRMS Solution for Attendance, Payroll, Employee Management, and Analytics.">
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      transition-property: background-color, border-color, color, fill, stroke;
+      transition-duration: 150ms;
+    }
+    .gpu-accelerated {
+      transform: translateZ(0);
+      will-change: transform, opacity;
+    }
+    .glassmorphism {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.02); }
+    }
+    .animate-pulse-subtle {
+      animation: pulse-slow 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col custom-scroll">
+
+  <!-- Top Notification Banner -->
+  <div class="bg-gradient-to-r from-indigo-900 via-indigo-700 to-violet-800 text-white px-4 py-2 text-xs md:text-sm font-medium flex items-center justify-between shadow-sm z-50">
+    <div class="flex items-center gap-2 mx-auto">
+      <span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+      <span class="font-bold tracking-wide">HRMS Live Demo Platform:</span>
+      <span class="opacity-90 hidden sm:inline">Enterprise Human Resource Management System is running smoothly.</span>
+      <span class="bg-white/20 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider">Fast 60 FPS</span>
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <div id="app" class="flex-1 flex flex-col">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: AUTHENTICATION (LOGIN SCREEN)     -->
+    <!-- ========================================== -->
+    <div id="authView" class="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-gradient-to-br from-slate-100 via-indigo-50/40 to-slate-200">
+      <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden gpu-accelerated">
+        
+        <!-- Login Header -->
+        <div class="pt-8 pb-4 px-8 text-center">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-500/30 mb-3">
+            <i class="fa-solid fa-users-gear text-2xl"></i>
+          </div>
+          <h1 class="text-2xl font-bold text-slate-900 tracking-tight">HRMS Portal</h1>
+          <p class="text-xs text-slate-500 mt-1">Sign in to your workplace account</p>
+        </div>
+
+        <div class="px-8 pb-8">
+          
+          <!-- QUICK DEMO CREDENTIALS SELECTOR -->
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 mb-5 shadow-inner">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-[11px] font-bold tracking-wider text-slate-500 uppercase flex items-center gap-1.5">
+                <i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i> Quick Demo Roles (Click to fill)
+              </span>
+              <span class="text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">Ready</span>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-2">
+              <!-- Admin Card -->
+              <button type="button" onclick="fillCredential('admin')" class="demo-card group text-left p-2.5 bg-white hover:bg-indigo-50/60 rounded-xl border border-slate-200 hover:border-indigo-400 transition-all shadow-sm">
+                <div class="flex items-center gap-1.5 font-bold text-xs text-slate-800 group-hover:text-indigo-600">
+                  <span>👑</span> <span>Admin / Super</span>
+                </div>
+                <div class="text-[10px] text-slate-400 font-mono mt-0.5">Admin@123</div>
+              </button>
+
+              <!-- HR Card -->
+              <button type="button" onclick="fillCredential('hr')" class="demo-card group text-left p-2.5 bg-white hover:bg-indigo-50/60 rounded-xl border border-slate-200 hover:border-indigo-400 transition-all shadow-sm">
+                <div class="flex items-center gap-1.5 font-bold text-xs text-slate-800 group-hover:text-indigo-600">
+                  <span>👔</span> <span>HR Manager</span>
+                </div>
+                <div class="text-[10px] text-slate-400 font-mono mt-0.5">HR@123</div>
+              </button>
+
+              <!-- Manager Card -->
+              <button type="button" onclick="fillCredential('manager')" class="demo-card group text-left p-2.5 bg-white hover:bg-indigo-50/60 rounded-xl border border-slate-200 hover:border-indigo-400 transition-all shadow-sm">
+                <div class="flex items-center gap-1.5 font-bold text-xs text-slate-800 group-hover:text-indigo-600">
+                  <span>💼</span> <span>Manager</span>
+                </div>
+                <div class="text-[10px] text-slate-400 font-mono mt-0.5">Manager@123</div>
+              </button>
+
+              <!-- Employee Card -->
+              <button type="button" onclick="fillCredential('employee')" class="demo-card group text-left p-2.5 bg-white hover:bg-indigo-50/60 rounded-xl border border-slate-200 hover:border-indigo-400 transition-all shadow-sm">
+                <div class="flex items-center gap-1.5 font-bold text-xs text-slate-800 group-hover:text-indigo-600">
+                  <span>👨‍💻</span> <span>Employee</span>
+                </div>
+                <div class="text-[10px] text-slate-400 font-mono mt-0.5">Employee@123</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Login Form -->
+          <form onsubmit="handleLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                  <i class="fa-regular fa-envelope"></i>
+                </span>
+                <input id="loginEmail" type="email" required placeholder="name@hrms.com" value="maynard.wunsch.admin1@hrms.com"
+                  class="w-full pl-10 pr-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-semibold text-slate-700">Password</label>
+                <a href="javascript:void(0)" onclick="alert('Demo Mode: Use prefilled demo credentials!')" class="text-xs text-indigo-600 hover:underline font-medium">Forgot Password?</a>
+              </div>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                  <i class="fa-solid fa-lock"></i>
+                </span>
+                <input id="loginPassword" type="password" required placeholder="••••••••" value="Admin@123"
+                  class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition font-mono">
+                <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-600">
+                  <i id="passwordToggleIcon" class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" checked class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                <span class="text-xs text-slate-600 font-medium">Remember me</span>
+              </label>
+            </div>
+
+            <button type="submit" id="loginBtn" class="w-full py-3 px-4 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-semibold text-sm rounded-xl shadow-lg shadow-indigo-500/25 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2">
+              <i class="fa-solid fa-arrow-right-to-bracket"></i>
+              <span>Sign In to HRMS</span>
+            </button>
+          </form>
+
+          <div class="mt-6 text-center text-xs text-slate-500">
+            Don't have a workspace yet? <a href="javascript:void(0)" onclick="enterDemo('admin')" class="font-bold text-indigo-600 hover:text-indigo-800">Explore Demo Live</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: FULL HRMS APPLICATION DASHBOARD    -->
+    <!-- ========================================== -->
+    <div id="mainDashboardView" class="hidden flex-1 flex flex-col md:flex-row min-h-screen bg-slate-50">
+      
+      <!-- SIDEBAR -->
+      <aside class="w-full md:w-64 bg-slate-900 text-slate-300 flex flex-col shrink-0 border-r border-slate-800">
+        <!-- Logo Header -->
+        <div class="h-16 flex items-center justify-between px-6 border-b border-slate-800 bg-slate-950/40">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold shadow-md shadow-indigo-600/30">
+              <i class="fa-solid fa-building-user"></i>
+            </div>
+            <div>
+              <div class="font-extrabold text-white text-base tracking-tight leading-none">HRMS Core</div>
+              <div class="text-[10px] text-indigo-400 font-semibold tracking-wider uppercase mt-0.5">Enterprise Portal</div>
+            </div>
+          </div>
+          <button class="md:hidden text-slate-400 hover:text-white" onclick="toggleMobileMenu()">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex-1 py-4 px-3 space-y-1 overflow-y-auto custom-scroll text-sm font-medium">
+          <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-white bg-indigo-600/90 shadow-sm transition">
+            <i class="fa-solid fa-chart-pie w-5 text-center text-indigo-200"></i>
+            <span>Dashboard</span>
+          </button>
+
+          <button onclick="switchTab('employees')" id="nav-employees" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition">
+            <i class="fa-solid fa-id-card-clip w-5 text-center"></i>
+            <span>Employee Directory</span>
+            <span class="ml-auto bg-slate-800 text-slate-300 text-[11px] font-bold px-2 py-0.5 rounded-full">128</span>
+          </button>
+
+          <button onclick="switchTab('attendance')" id="nav-attendance" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition">
+            <i class="fa-solid fa-clock w-5 text-center"></i>
+            <span>Attendance & Clock-In</span>
+            <span class="ml-auto w-2 h-2 rounded-full bg-emerald-400"></span>
+          </button>
+
+          <button onclick="switchTab('leaves')" id="nav-leaves" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition">
+            <i class="fa-solid fa-calendar-check w-5 text-center"></i>
+            <span>Leave Requests</span>
+            <span class="ml-auto bg-amber-500/20 text-amber-300 text-[11px] font-bold px-2 py-0.5 rounded-full">3 New</span>
+          </button>
+
+          <button onclick="switchTab('payroll')" id="nav-payroll" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition">
+            <i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i>
+            <span>Payroll Slips</span>
+          </button>
+
+          <div class="pt-4 pb-2 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">System & Tools</div>
+
+          <button onclick="switchTab('settings')" id="nav-settings" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition">
+            <i class="fa-solid fa-sliders w-5 text-center"></i>
+            <span>Settings & Roles</span>
+          </button>
+        </nav>
+
+        <!-- Sidebar User Card -->
+        <div class="p-3.5 m-3 rounded-2xl bg-slate-950/60 border border-slate-800/80 flex items-center gap-3">
+          <div id="currentUserAvatar" class="w-10 h-10 rounded-full bg-indigo-500 text-white font-bold flex items-center justify-center shrink-0 shadow">
+            AD
+          </div>
+          <div class="min-w-0 flex-1">
+            <div id="currentUserName" class="text-xs font-bold text-white truncate">Maynard Wunsch</div>
+            <div id="currentUserRole" class="text-[11px] text-indigo-400 font-medium capitalize">Super Admin</div>
+          </div>
+          <button onclick="handleLogout()" title="Sign Out" class="text-slate-400 hover:text-rose-400 p-1.5 transition">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT WRAPPER -->
+      <div class="flex-1 flex flex-col min-w-0 overflow-y-auto custom-scroll">
+        
+        <!-- TOP APP BAR -->
+        <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-xs">
+          <div class="flex items-center gap-3 sm:gap-4 flex-1 max-w-md">
+            <div class="relative w-full">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+              </span>
+              <input type="text" id="globalSearchInput" oninput="handleGlobalSearch(event)" placeholder="Search employees, departments, tasks..." 
+                class="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-100 border border-transparent rounded-lg focus:bg-white focus:border-indigo-400 focus:outline-none transition">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 sm:gap-5">
+            <!-- Digital Clock -->
+            <div class="hidden md:flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200/60 text-xs font-mono font-medium text-slate-600">
+              <i class="fa-regular fa-clock text-indigo-600"></i>
+              <span id="digitalClock">12:00:00 PM</span>
+            </div>
+
+            <!-- Role Switcher Dropdown -->
+            <div class="relative">
+              <select id="roleSwitcher" onchange="switchRoleFromSelect(this.value)" class="text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-lg px-2.5 py-1.5 cursor-pointer hover:bg-indigo-100 transition focus:outline-none">
+                <option value="admin">Role: Super Admin</option>
+                <option value="hr">Role: HR Manager</option>
+                <option value="manager">Role: Team Manager</option>
+                <option value="employee">Role: Employee</option>
+              </select>
+            </div>
+
+            <!-- Notification Bell -->
+            <button onclick="showNotificationToast('All 5 pending tasks are within scheduled time.')" class="relative p-2 text-slate-400 hover:text-slate-600 transition">
+              <i class="fa-regular fa-bell text-base"></i>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
+            </button>
+
+            <!-- Logout Button -->
+            <button onclick="handleLogout()" class="text-xs font-semibold px-3 py-1.5 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 rounded-lg border border-slate-200 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-power-off"></i>
+              <span class="hidden sm:inline">Logout</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- MAIN TAB CONTENTS -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6">
+
+          <!-- ================= TAB 1: DASHBOARD ================= -->
+          <div id="tab-dashboard" class="space-y-6">
+            
+            <!-- Welcome Banner -->
+            <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 rounded-2xl p-6 text-white shadow-lg shadow-indigo-600/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div>
+                <span class="inline-block bg-white/20 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2 uppercase tracking-wider">Welcome Back</span>
+                <h2 class="text-2xl font-bold tracking-tight" id="dashGreeting">Good Day, Maynard!</h2>
+                <p class="text-xs text-indigo-100 mt-1 max-w-xl">Welcome to your enterprise workspace. System is operating at peak 60fps performance with optimized database response times.</p>
+              </div>
+
+              <!-- Quick Clock in/out on dashboard banner -->
+              <div class="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 flex items-center gap-3">
+                <div>
+                  <div class="text-[10px] text-indigo-200 font-semibold uppercase">Daily Attendance</div>
+                  <div id="quickClockStatus" class="text-xs font-bold text-emerald-300 flex items-center gap-1 mt-0.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Checked In (09:14 AM)
+                  </div>
+                </div>
+                <button onclick="toggleClockInOut()" id="quickClockBtn" class="px-3.5 py-2 bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-xs rounded-lg shadow transition active:scale-95">
+                  Clock Out
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 METRICS CARDS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              <!-- Card 1 -->
+              <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Staff</span>
+                  <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-base">
+                    <i class="fa-solid fa-users"></i>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <div class="text-2xl font-extrabold text-slate-900">128</div>
+                  <div class="text-xs text-emerald-600 font-semibold flex items-center gap-1 mt-1">
+                    <i class="fa-solid fa-arrow-trend-up"></i> +4 new this month
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Present Today</span>
+                  <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-base">
+                    <i class="fa-solid fa-user-check"></i>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <div class="text-2xl font-extrabold text-slate-900">116</div>
+                  <div class="text-xs text-slate-500 font-medium flex items-center gap-1 mt-1">
+                    <span class="font-bold text-emerald-600">90.6%</span> on-time attendance
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">On Leave</span>
+                  <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-base">
+                    <i class="fa-solid fa-plane-departure"></i>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <div class="text-2xl font-extrabold text-slate-900">7</div>
+                  <div class="text-xs text-amber-600 font-medium mt-1">5 Planned • 2 Sick Leaves</div>
+                </div>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Pending Approvals</span>
+                  <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-base">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <div class="text-2xl font-extrabold text-slate-900">3</div>
+                  <div class="text-xs text-rose-500 font-semibold mt-1">Action required by HR</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DASHBOARD 2-COLUMN SECTION -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              
+              <!-- Recent Activity Feed (2 Cols) -->
+              <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                  <div>
+                    <h3 class="text-base font-bold text-slate-900">Live Activity Feed</h3>
+                    <p class="text-xs text-slate-500">Real-time attendance, leaves, and team events</p>
+                  </div>
+                  <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">Live Stream</span>
+                </div>
+
+                <div class="space-y-3.5 text-xs">
+                  <div class="flex items-start gap-3 p-3 bg-slate-50/70 hover:bg-slate-50 rounded-xl transition">
+                    <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold">
+                      <i class="fa-solid fa-check"></i>
+                    </span>
+                    <div class="flex-1">
+                      <div class="font-bold text-slate-800">Carey Schroeder checked in</div>
+                      <div class="text-slate-500 text-[11px] mt-0.5">Engineering Department • On Time (09:12 AM)</div>
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-mono">14m ago</span>
+                  </div>
+
+                  <div class="flex items-start gap-3 p-3 bg-slate-50/70 hover:bg-slate-50 rounded-xl transition">
+                    <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 font-bold">
+                      <i class="fa-solid fa-file-invoice"></i>
+                    </span>
+                    <div class="flex-1">
+                      <div class="font-bold text-slate-800">November Payroll Finalized</div>
+                      <div class="text-slate-500 text-[11px] mt-0.5">Finance Department generated slips for 128 employees</div>
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-mono">1h ago</span>
+                  </div>
+
+                  <div class="flex items-start gap-3 p-3 bg-slate-50/70 hover:bg-slate-50 rounded-xl transition">
+                    <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 font-bold">
+                      <i class="fa-solid fa-umbrella-beach"></i>
+                    </span>
+                    <div class="flex-1">
+                      <div class="font-bold text-slate-800">Bessie Hackett applied for Annual Leave</div>
+                      <div class="text-slate-500 text-[11px] mt-0.5">3 days requested (Dec 05 - Dec 07)</div>
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-mono">2h ago</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Today's Schedule & Quick Links (1 Col) -->
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900 mb-1">Company Announcements</h3>
+                  <p class="text-xs text-slate-500 mb-4">Upcoming events and office notices</p>
+
+                  <div class="space-y-3">
+                    <div class="p-3 bg-indigo-50/60 rounded-xl border border-indigo-100">
+                      <div class="text-xs font-bold text-indigo-900">🎉 Annual Townhall Meeting</div>
+                      <div class="text-[11px] text-indigo-700 mt-1">This Friday at 4:00 PM in Conference Room A & Zoom.</div>
+                    </div>
+
+                    <div class="p-3 bg-amber-50/60 rounded-xl border border-amber-100">
+                      <div class="text-xs font-bold text-amber-900">📅 Upcoming Public Holiday</div>
+                      <div class="text-[11px] text-amber-700 mt-1">Office remains closed on Dec 25 for Christmas.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-100 mt-4">
+                  <button onclick="switchTab('employees')" class="w-full py-2.5 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+                    <span>View All Employees Directory</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- ================= TAB 2: EMPLOYEE DIRECTORY ================= -->
+          <div id="tab-employees" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>
+                <h2 class="text-xl font-bold text-slate-900">Employee Directory</h2>
+                <p class="text-xs text-slate-500">Manage all staff profiles, departments, and active statuses</p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button onclick="alert('Feature active in demo mode: Use filter below to search 128 staff records.')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-user-plus"></i> Add New Employee
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-wrap items-center gap-3">
+              <div class="flex-1 min-w-[200px]">
+                <input type="text" id="employeeSearchInput" oninput="filterEmployeeTable()" placeholder="Search by name, email, department..." 
+                  class="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+
+              <select id="departmentFilter" onchange="filterEmployeeTable()" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-700">
+                <option value="all">All Departments</option>
+                <option value="Engineering">Engineering</option>
+                <option value="HR">HR</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Sales">Sales</option>
+                <option value="Finance">Finance</option>
+              </select>
+
+              <select id="statusFilter" onchange="filterEmployeeTable()" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-700">
+                <option value="all">All Status</option>
+                <option value="Active">Active</option>
+                <option value="On Leave">On Leave</option>
+              </select>
+            </div>
+
+            <!-- Employees Table -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs text-slate-600">
+                  <thead class="bg-slate-50/80 text-slate-700 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200">
+                    <tr>
+                      <th class="py-3.5 px-4">Employee</th>
+                      <th class="py-3.5 px-4">Role</th>
+                      <th class="py-3.5 px-4">Department</th>
+                      <th class="py-3.5 px-4">Status</th>
+                      <th class="py-3.5 px-4 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="employeeTableBody" class="divide-y divide-slate-100 font-medium">
+                    <!-- Populated dynamically via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ================= TAB 3: ATTENDANCE & CLOCK-IN ================= -->
+          <div id="tab-attendance" class="hidden space-y-6">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Attendance & Time Tracker</h2>
+              <p class="text-xs text-slate-500">Record check-in/check-out logs and review working hours</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              
+              <!-- Live Clock-In Card -->
+              <div class="bg-gradient-to-br from-indigo-700 to-indigo-900 text-white rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-200">Terminal Clock</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                  </div>
+                  
+                  <div class="text-3xl font-extrabold font-mono mt-4 tracking-tight" id="attendanceLiveTimer">
+                    09:14:22 AM
+                  </div>
+                  <div class="text-xs text-indigo-200 mt-1" id="attendanceDateLabel">
+                    Thursday, Nov 27, 2026
+                  </div>
+                </div>
+
+                <div class="mt-8 space-y-3">
+                  <div class="bg-white/10 rounded-xl p-3 border border-white/15 flex items-center justify-between text-xs">
+                    <span class="text-indigo-200">Today's Status:</span>
+                    <span id="attendanceBadge" class="font-bold text-emerald-300">Checked In (09:14 AM)</span>
+                  </div>
+
+                  <button onclick="toggleClockInOut()" id="mainClockBtn" class="w-full py-3 bg-white text-indigo-900 hover:bg-indigo-50 font-extrabold text-sm rounded-xl shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <span>Clock Out</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Today's Attendance Overview -->
+              <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                  <h3 class="text-base font-bold text-slate-900">My Attendance History (This Week)</h3>
+                  <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg">38.5 hrs Total</span>
+                </div>
+
+                <div class="space-y-3 text-xs">
+                  <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">Thu</div>
+                      <div>
+                        <div class="font-bold text-slate-800">Nov 27 (Today)</div>
+                        <div class="text-slate-500 text-[11px]">09:14 AM - Present (Active)</div>
+                      </div>
+                    </div>
+                    <span class="font-bold text-indigo-600">In Progress</span>
+                  </div>
+
+                  <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center">Wed</div>
+                      <div>
+                        <div class="font-bold text-slate-800">Nov 26</div>
+                        <div class="text-slate-500 text-[11px]">09:02 AM - 06:15 PM</div>
+                      </div>
+                    </div>
+                    <span class="font-bold text-slate-700">9 hrs 13 mins</span>
+                  </div>
+
+                  <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center">Tue</div>
+                      <div>
+                        <div class="font-bold text-slate-800">Nov 25</div>
+                        <div class="text-slate-500 text-[11px]">09:10 AM - 06:05 PM</div>
+                      </div>
+                    </div>
+                    <span class="font-bold text-slate-700">8 hrs 55 mins</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+
+          <!-- ================= TAB 4: LEAVE REQUESTS ================= -->
+          <div id="tab-leaves" class="hidden space-y-6">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-xl font-bold text-slate-900">Leave Management</h2>
+                <p class="text-xs text-slate-500">Submit time-off applications and track approval statuses</p>
+              </div>
+
+              <button onclick="openLeaveModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow transition flex items-center gap-1.5">
+                <i class="fa-solid fa-plus"></i> Apply for Leave
+              </button>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+              <table class="w-full text-left text-xs text-slate-600">
+                <thead class="bg-slate-50/80 text-slate-700 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200">
+                  <tr>
+                    <th class="py-3.5 px-4">Applicant</th>
+                    <th class="py-3.5 px-4">Leave Type</th>
+                    <th class="py-3.5 px-4">Duration</th>
+                    <th class="py-3.5 px-4">Reason</th>
+                    <th class="py-3.5 px-4">Status</th>
+                    <th class="py-3.5 px-4 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="leaveTableBody" class="divide-y divide-slate-100 font-medium">
+                  <tr>
+                    <td class="py-3.5 px-4 font-bold text-slate-900">Bessie Hackett</td>
+                    <td class="py-3.5 px-4">Annual Vacation</td>
+                    <td class="py-3.5 px-4">Dec 05 - Dec 07 (3 Days)</td>
+                    <td class="py-3.5 px-4 text-slate-500">Family trip</td>
+                    <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Pending</span></td>
+                    <td class="py-3.5 px-4 text-right space-x-1">
+                      <button onclick="approveLeave(this)" class="px-2.5 py-1 bg-emerald-50 text-emerald-700 font-bold rounded-lg hover:bg-emerald-100 transition">Approve</button>
+                      <button onclick="rejectLeave(this)" class="px-2.5 py-1 bg-rose-50 text-rose-700 font-bold rounded-lg hover:bg-rose-100 transition">Reject</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-3.5 px-4 font-bold text-slate-900">Carey Schroeder</td>
+                    <td class="py-3.5 px-4">Sick Leave</td>
+                    <td class="py-3.5 px-4">Nov 20 (1 Day)</td>
+                    <td class="py-3.5 px-4 text-slate-500">Dental appointment</td>
+                    <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Approved</span></td>
+                    <td class="py-3.5 px-4 text-right text-slate-400 font-bold">Processed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+
+          <!-- ================= TAB 5: PAYROLL ================= -->
+          <div id="tab-payroll" class="hidden space-y-6">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Payroll & Salary Slips</h2>
+              <p class="text-xs text-slate-500">Review generated payslips, deductions, and tax withholdings</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
+              <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div>
+                  <div class="text-xs font-bold text-indigo-600 uppercase">Latest Pay Cycle</div>
+                  <div class="text-lg font-bold text-slate-900 mt-0.5">November 2026 Salary Statement</div>
+                </div>
+                <button onclick="showNotificationToast('Payslip PDF downloaded successfully!')" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-download"></i> Download All Slips
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200/60">
+                  <div class="text-xs text-slate-500 font-semibold">Total Disbursed</div>
+                  <div class="text-xl font-extrabold text-slate-900 mt-1">$412,850.00</div>
+                  <div class="text-[11px] text-emerald-600 font-semibold mt-0.5">128 Employees Paid</div>
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200/60">
+                  <div class="text-xs text-slate-500 font-semibold">Taxes & Deductions</div>
+                  <div class="text-xl font-extrabold text-slate-900 mt-1">$68,420.00</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">State & Federal compliant</div>
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200/60">
+                  <div class="text-xs text-slate-500 font-semibold">Disbursement Date</div>
+                  <div class="text-xl font-extrabold text-slate-900 mt-1">Nov 30, 2026</div>
+                  <div class="text-[11px] text-indigo-600 font-bold mt-0.5">Direct Deposit ACH</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ================= TAB 6: SETTINGS ================= -->
+          <div id="tab-settings" class="hidden space-y-6">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">System Settings & RBAC</h2>
+              <p class="text-xs text-slate-500">Configure roles, organization departments, and cloud sync</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-6">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 mb-2">Organization Departments</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-xs rounded-lg">Engineering (42)</span>
+                  <span class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-xs rounded-lg">HR (12)</span>
+                  <span class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-xs rounded-lg">Marketing (26)</span>
+                  <span class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-xs rounded-lg">Sales (30)</span>
+                  <span class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-xs rounded-lg">Finance (18)</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100">
+                <h3 class="text-sm font-bold text-slate-900 mb-2">Backend & Database Status</h3>
+                <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 flex items-center justify-between text-xs text-emerald-900">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span class="font-bold">MongoDB Atlas & Node Express API</span>
+                  </div>
+                  <span class="font-mono font-semibold">Active & Indexed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </main>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FLOATING TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+    <span id="toastMessage">Success message</span>
+  </div>
+
+  <!-- LEAVE APPLICATION MODAL -->
+  <div id="leaveModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-slate-900">Apply for Time Off</h3>
+        <button onclick="closeLeaveModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <form onsubmit="handleApplyLeave(event)" class="space-y-3.5 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Leave Category</label>
+          <select id="modalLeaveType" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+            <option>Casual Leave</option>
+            <option>Sick Leave</option>
+            <option>Annual Vacation</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Start Date</label>
+            <input type="date" required id="modalStartDate" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">End Date</label>
+            <input type="date" required id="modalEndDate" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Reason / Notes</label>
+          <textarea id="modalReason" required rows="2" placeholder="Brief explanation..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeLeaveModal()" class="px-4 py-2 bg-slate-100 text-slate-700 font-semibold rounded-xl hover:bg-slate-200 transition">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-indigo-600 text-white font-semibold rounded-xl hover:bg-indigo-700 transition">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // Demo Database of Employees
+    const employeesList = [
+      { id: 1, name: "Maynard Wunsch", email: "maynard.wunsch.admin1@hrms.com", role: "Super Admin", dept: "Engineering", status: "Active", avatar: "MW" },
+      { id: 2, name: "Elias Leuschke", email: "elias.leuschke.hr1@hrms.com", role: "HR Manager", dept: "HR", status: "Active", avatar: "EL" },
+      { id: 3, name: "Carey Schroeder", email: "carey.schroeder.manager1@hrms.com", role: "Manager", dept: "Engineering", status: "Active", avatar: "CS" },
+      { id: 4, name: "Bessie Hackett", email: "bessie.hackett.employee1@hrms.com", role: "Employee", dept: "Marketing", status: "On Leave", avatar: "BH" },
+      { id: 5, name: "Alex Johnson", email: "alex.johnson@hrms.com", role: "Employee", dept: "Engineering", status: "Active", avatar: "AJ" },
+      { id: 6, name: "Sarah Williams", email: "sarah.w@hrms.com", role: "Manager", dept: "Sales", status: "Active", avatar: "SW" },
+      { id: 7, name: "David Miller", email: "david.m@hrms.com", role: "Employee", dept: "Finance", status: "Active", avatar: "DM" },
+      { id: 8, name: "Emily Davis", email: "emily.d@hrms.com", role: "Employee", dept: "Engineering", status: "Active", avatar: "ED" }
+    ];
+
+    let currentUser = {
+      name: "Maynard Wunsch",
+      email: "maynard.wunsch.admin1@hrms.com",
+      role: "Super Admin",
+      avatar: "MW"
+    };
+
+    let isClockedIn = true;
+
+    // Prefill demo credentials
+    function fillCredential(roleKey) {
+      const emailInput = document.getElementById('loginEmail');
+      const passInput = document.getElementById('loginPassword');
+      
+      if (roleKey === 'admin') {
+        emailInput.value = 'maynard.wunsch.admin1@hrms.com';
+        passInput.value = 'Admin@123';
+      } else if (roleKey === 'hr') {
+        emailInput.value = 'elias.leuschke.hr1@hrms.com';
+        passInput.value = 'HR@123';
+      } else if (roleKey === 'manager') {
+        emailInput.value = 'carey.schroeder.manager1@hrms.com';
+        passInput.value = 'Manager@123';
+      } else if (roleKey === 'employee') {
+        emailInput.value = 'bessie.hackett.employee1@hrms.com';
+        passInput.value = 'Employee@123';
+      }
+      showNotificationToast('Selected ' + roleKey.toUpperCase() + ' credentials!');
+    }
+
+    // Toggle Password Visibility
+    function togglePasswordVisibility() {
+      const input = document.getElementById('loginPassword');
+      const icon = document.getElementById('passwordToggleIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    // Handle Login Action
+    function handleLogin(event) {
+      if (event) event.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const btn = document.getElementById('loginBtn');
+      
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Authenticating...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to HRMS';
+        btn.disabled = false;
+
+        // Determine user based on email
+        if (email.includes('admin')) {
+          enterDemo('admin');
+        } else if (email.includes('hr')) {
+          enterDemo('hr');
+        } else if (email.includes('manager')) {
+          enterDemo('manager');
+        } else {
+          enterDemo('employee');
+        }
+      }, 350);
+    }
+
+    function enterDemo(roleKey) {
+      if (roleKey === 'admin') {
+        currentUser = { name: "Maynard Wunsch", email: "maynard.wunsch.admin1@hrms.com", role: "Super Admin", avatar: "MW" };
+      } else if (roleKey === 'hr') {
+        currentUser = { name: "Elias Leuschke", email: "elias.leuschke.hr1@hrms.com", role: "HR Manager", avatar: "EL" };
+      } else if (roleKey === 'manager') {
+        currentUser = { name: "Carey Schroeder", email: "carey.schroeder.manager1@hrms.com", role: "Team Manager", avatar: "CS" };
+      } else {
+        currentUser = { name: "Bessie Hackett", email: "bessie.hackett.employee1@hrms.com", role: "Employee", avatar: "BH" };
+      }
+
+      updateUserUI();
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('mainDashboardView').classList.remove('hidden');
+      renderEmployeeTable(employeesList);
+      showNotificationToast('Logged in as ' + currentUser.name + ' (' + currentUser.role + ')');
+    }
+
+    function handleLogout() {
+      document.getElementById('mainDashboardView').classList.add('hidden');
+      document.getElementById('authView').classList.remove('hidden');
+      showNotificationToast('Signed out of HRMS.');
+    }
+
+    function updateUserUI() {
+      document.getElementById('currentUserName').innerText = currentUser.name;
+      document.getElementById('currentUserRole').innerText = currentUser.role;
+      document.getElementById('currentUserAvatar').innerText = currentUser.avatar;
+      document.getElementById('dashGreeting').innerText = 'Good Day, ' + currentUser.name.split(' ')[0] + '!';
+    }
+
+    function switchRoleFromSelect(roleVal) {
+      enterDemo(roleVal);
+    }
+
+    // Tab Navigation
+    function switchTab(tabId) {
+      const allTabs = ['dashboard', 'employees', 'attendance', 'leaves', 'payroll', 'settings'];
+      allTabs.forEach(t => {
+        const tabEl = document.getElementById('tab-' + t);
+        const navEl = document.getElementById('nav-' + t);
+        if (tabEl) tabEl.classList.add('hidden');
+        if (navEl) {
+          navEl.classList.remove('text-white', 'bg-indigo-600/90');
+          navEl.classList.add('text-slate-400');
+        }
+      });
+
+      const activeTabEl = document.getElementById('tab-' + tabId);
+      const activeNavEl = document.getElementById('nav-' + tabId);
+      if (activeTabEl) activeTabEl.classList.remove('hidden');
+      if (activeNavEl) {
+        activeNavEl.classList.add('text-white', 'bg-indigo-600/90');
+        activeNavEl.classList.remove('text-slate-400');
+      }
+    }
+
+    // Render Employee Table
+    function renderEmployeeTable(list) {
+      const tbody = document.getElementById('employeeTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-400">No employees match this filter.</td></tr>';
+        return;
+      }
+
+      list.forEach(emp => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/70 transition';
+        tr.innerHTML = `
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-xs">
+                ${emp.avatar}
+              </div>
+              <div>
+                <div class="font-bold text-slate-900">${emp.name}</div>
+                <div class="text-[11px] text-slate-400">${emp.email}</div>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-4 font-semibold text-slate-700">${emp.role}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold text-[11px]">${emp.dept}</span>
+          </td>
+          <td class="py-3 px-4">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${emp.status === 'Active' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+              <span class="w-1.5 h-1.5 rounded-full ${emp.status === 'Active' ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
+              ${emp.status}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="alert('Viewing employee record: ${emp.name}')" class="text-indigo-600 hover:text-indigo-900 font-bold text-xs p-1">
+              View
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterEmployeeTable() {
+      const query = (document.getElementById('employeeSearchInput')?.value || '').toLowerCase();
+      const dept = document.getElementById('departmentFilter')?.value || 'all';
+      const status = document.getElementById('statusFilter')?.value || 'all';
+
+      const filtered = employeesList.filter(emp => {
+        const matchesQuery = emp.name.toLowerCase().includes(query) || emp.email.toLowerCase().includes(query) || emp.dept.toLowerCase().includes(query);
+        const matchesDept = (dept === 'all' || emp.dept === dept);
+        const matchesStatus = (status === 'all' || emp.status === status);
+        return matchesQuery && matchesDept && matchesStatus;
+      });
+
+      renderEmployeeTable(filtered);
+    }
+
+    function handleGlobalSearch(e) {
+      const q = e.target.value.toLowerCase();
+      if (!q) return;
+      switchTab('employees');
+      const searchBox = document.getElementById('employeeSearchInput');
+      if (searchBox) {
+        searchBox.value = q;
+        filterEmployeeTable();
+      }
+    }
+
+    // Clock In / Out Toggle
+    function toggleClockInOut() {
+      isClockedIn = !isClockedIn;
+      const quickBtn = document.getElementById('quickClockBtn');
+      const quickStatus = document.getElementById('quickClockStatus');
+      const mainBtn = document.getElementById('mainClockBtn');
+      const attendanceBadge = document.getElementById('attendanceBadge');
+
+      if (isClockedIn) {
+        quickBtn.innerText = 'Clock Out';
+        quickStatus.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Checked In (Just Now)';
+        quickStatus.className = 'text-xs font-bold text-emerald-300 flex items-center gap-1 mt-0.5';
+        mainBtn.innerHTML = '<i class="fa-solid fa-stopwatch"></i> <span>Clock Out</span>';
+        attendanceBadge.innerText = 'Checked In (Active)';
+        attendanceBadge.className = 'font-bold text-emerald-300';
+        showNotificationToast('Clock-In recorded successfully at ' + new Date().toLocaleTimeString());
+      } else {
+        quickBtn.innerText = 'Clock In';
+        quickStatus.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400"></span> Checked Out';
+        quickStatus.className = 'text-xs font-bold text-slate-300 flex items-center gap-1 mt-0.5';
+        mainBtn.innerHTML = '<i class="fa-solid fa-play"></i> <span>Clock In</span>';
+        attendanceBadge.innerText = 'Checked Out';
+        attendanceBadge.className = 'font-bold text-slate-300';
+        showNotificationToast('Clock-Out recorded at ' + new Date().toLocaleTimeString());
+      }
+    }
+
+    // Toast Alert Helper
+    function showNotificationToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.innerText = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 3500);
+    }
+
+    // Modal Operations
+    function openLeaveModal() {
+      document.getElementById('leaveModal').classList.remove('hidden');
+      document.getElementById('leaveModal').classList.add('flex');
+    }
+
+    function closeLeaveModal() {
+      document.getElementById('leaveModal').classList.add('hidden');
+      document.getElementById('leaveModal').classList.remove('flex');
+    }
+
+    function handleApplyLeave(e) {
+      e.preventDefault();
+      const type = document.getElementById('modalLeaveType').value;
+      const start = document.getElementById('modalStartDate').value;
+      const end = document.getElementById('modalEndDate').value;
+      const reason = document.getElementById('modalReason').value;
+
+      const tbody = document.getElementById('leaveTableBody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="py-3.5 px-4 font-bold text-slate-900">${currentUser.name}</td>
+        <td class="py-3.5 px-4">${type}</td>
+        <td class="py-3.5 px-4">${start} to ${end}</td>
+        <td class="py-3.5 px-4 text-slate-500">${reason}</td>
+        <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Pending</span></td>
+        <td class="py-3.5 px-4 text-right space-x-1">
+          <button onclick="approveLeave(this)" class="px-2.5 py-1 bg-emerald-50 text-emerald-700 font-bold rounded-lg hover:bg-emerald-100 transition">Approve</button>
+          <button onclick="rejectLeave(this)" class="px-2.5 py-1 bg-rose-50 text-rose-700 font-bold rounded-lg hover:bg-rose-100 transition">Reject</button>
+        </td>
+      `;
+      tbody.prepend(tr);
+      closeLeaveModal();
+      showNotificationToast('Leave request submitted successfully!');
+    }
+
+    function approveLeave(btn) {
+      const row = btn.closest('tr');
+      const badge = row.querySelector('span');
+      badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800';
+      badge.innerText = 'Approved';
+      btn.parentElement.innerHTML = '<span class="text-emerald-600 font-bold">Approved</span>';
+      showNotificationToast('Leave approved!');
+    }
+
+    function rejectLeave(btn) {
+      const row = btn.closest('tr');
+      const badge = row.querySelector('span');
+      badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800';
+      badge.innerText = 'Rejected';
+      btn.parentElement.innerHTML = '<span class="text-rose-600 font-bold">Rejected</span>';
+      showNotificationToast('Leave rejected.');
+    }
+
+    // Live Clock Interval
+    setInterval(() => {
+      const now = new Date();
+      const clockStr = now.toLocaleTimeString();
+      const clockEl = document.getElementById('digitalClock');
+      const timerEl = document.getElementById('attendanceLiveTimer');
+      if (clockEl) clockEl.innerText = clockStr;
+      if (timerEl) timerEl.innerText = clockStr;
+    }, 1000);
+
+    // Initial table render
+    renderEmployeeTable(employeesList);
+  </script>
+
+</body>
+</html>
