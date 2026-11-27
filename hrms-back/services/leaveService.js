@@ -94,11 +94,9 @@ exports.createLeaveRequest = async (userId, payload) => {
         unpaidDays = workingDaysInRange;
     } else {
         const settings = await CompanySettings.findOne(organizationId ? { organizationId } : { organizationId: null });
-        const defaultQuota = settings?.leave?.defaultAnnualLeaveQuota;
-        
-        if (defaultQuota === undefined || defaultQuota === null) {
-            throw new AppError('Your organization has not set the annual paid leave quota. Kindly ask your admin to do so.', 400);
-        }
+        const defaultQuota = (settings?.leave?.defaultAnnualLeaveQuota !== undefined && settings?.leave?.defaultAnnualLeaveQuota !== null)
+            ? settings.leave.defaultAnnualLeaveQuota
+            : 24;
 
         const balance = user.profile?.financial?.paidLeaveBalance !== undefined && user.profile?.financial?.paidLeaveBalance !== null
             ? user.profile.financial.paidLeaveBalance 

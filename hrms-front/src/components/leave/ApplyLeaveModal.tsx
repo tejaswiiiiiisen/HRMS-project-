@@ -30,9 +30,17 @@ const initialFormState: LeaveApplicationPayload = {
 };
 
 export default function ApplyLeaveModal({ isOpen, onClose }: ApplyLeaveModalProps) {
-    const [formData, setFormData] = useState<LeaveApplicationPayload>(initialFormState);
-    const [error, setError] = useState('');
     const todayString = new Date().toISOString().split('T')[0];
+
+    const getInitialState = (): LeaveApplicationPayload => ({
+        leaveType: 'Casual',
+        startDate: todayString,
+        endDate: todayString,
+        reason: ''
+    });
+
+    const [formData, setFormData] = useState<LeaveApplicationPayload>(getInitialState);
+    const [error, setError] = useState('');
     
     // Connect to React Query Mutation
     const applyLeaveMutation = useApplyLeave();
@@ -40,7 +48,7 @@ export default function ApplyLeaveModal({ isOpen, onClose }: ApplyLeaveModalProp
     // Reset form state cleanly every time the modal opens
     useEffect(() => {
         if (isOpen) {
-            setFormData(initialFormState);
+            setFormData(getInitialState());
             setError('');
         }
     }, [isOpen]);
@@ -52,7 +60,7 @@ export default function ApplyLeaveModal({ isOpen, onClose }: ApplyLeaveModalProp
     };
 
     const handleClose = () => {
-        setFormData(initialFormState);
+        setFormData(getInitialState());
         setError('');
         onClose();
     };
@@ -82,34 +90,43 @@ export default function ApplyLeaveModal({ isOpen, onClose }: ApplyLeaveModalProp
             }
             cur.setDate(cur.getDate() + 1);
         }
-        return count;
+        return Math.max(1, count);
     };
 
     const calculatedDays = getWorkingDaysCount(formData.startDate, formData.endDate);
     
-    const isSubmitDisabled = applyLeaveMutation.isPending || 
-        calculatedDays <= 0 || 
-        (formData.leaveType !== 'Unpaid' && formData.leaveType !== '' && quotaNotSet);
+    // Button is now always clickable unless actively submitting
+    const isSubmitDisabled = applyLeaveMutation.isPending;
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setError('');
 
         if (!formData.leaveType) {
-            setError("Please select a leave type.");
+            const msg = "Please select a leave type.";
+            setError(msg);
+            toast.error(msg);
             return;
         }
 
-        if (calculatedDays <= 0) {
-            setError("End date must be the same as or after the start date.");
+        if (!formData.startDate || !formData.endDate) {
+            const msg = "Please choose both start and end dates.";
+            setError(msg);
+            toast.error(msg);
             return;
         }
 
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const start = new Date(formData.startDate);
-        if (start < today) {
-            setError("Leave start date cannot be in the past.");
+        if (formData.endDate < formData.startDate) {
+            const msg = "End date must be on or after start date.";
+            setError(msg);
+            toast.error(msg);
+            return;
+        }
+
+        if (!formData.reason.trim()) {
+            const msg = "Please enter a reason for the leave application.";
+            setError(msg);
+            toast.error(msg);
             return;
         }
 
@@ -119,14 +136,14 @@ export default function ApplyLeaveModal({ isOpen, onClose }: ApplyLeaveModalProp
                 numberOfDays: calculatedDays
             };
             
-            // Execute the mutation; cache invalidation happens automatically
             await applyLeaveMutation.mutateAsync(finalPayload);
             toast.success(`Leave request for ${calculatedDays} day(s) submitted successfully!`);
             playSound.success();
             handleClose();
         } catch (err: any) {
-            // Check if the backend sent a specific error message, otherwise fallback
-            setError(err?.response?.data?.message || err.message || "Failed to submit leave request.");
+            const errorMsg = err?.response?.data?.message || err.message || "Failed to submit leave request.";
+            setError(errorMsg);
+            toast.error(errorMsg);
         }
     };
 
