@@ -1,0 +1,29 @@
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H4","location":"controllers/auth.js:46","message":"register entry","data":{"hasName":true,"hasEmail":true,"hasPassword":true,"role":"Admin"},"timestamp":1774595468333}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"controllers/auth.js:69","message":"before User.create","data":{"role":"Admin"},"timestamp":1774595468487}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"models/User.js:22","message":"user pre-save entry","data":{"isModifiedPassword":true,"nextType":"object"},"timestamp":1774595468507}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"models/User.js:27","message":"user pre-save before next","data":{"nextType":"object"},"timestamp":1774595468738}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H4","location":"controllers/auth.js:92","message":"register catch","data":{"errorMessage":"next is not a function","errorName":"TypeError"},"timestamp":1774595468742}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H4","location":"controllers/auth.js:46","message":"register entry","data":{"hasName":true,"hasEmail":true,"hasPassword":true,"role":"Admin"},"timestamp":1774595567370}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"controllers/auth.js:69","message":"before User.create","data":{"role":"Admin"},"timestamp":1774595567453}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"models/User.js:22","message":"user pre-save entry","data":{"isModifiedPassword":true,"nextType":"object"},"timestamp":1774595567459}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"models/User.js:27","message":"user pre-save before next","data":{"nextType":"object"},"timestamp":1774595567664}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H4","location":"controllers/auth.js:92","message":"register catch","data":{"errorMessage":"next is not a function","errorName":"TypeError"},"timestamp":1774595567668}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H4","location":"controllers/auth.js:46","message":"register entry","data":{"hasName":true,"hasEmail":true,"hasPassword":true,"role":"Admin"},"timestamp":1774595914057}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"controllers/auth.js:69","message":"before User.create","data":{"role":"Admin"},"timestamp":1774595914185}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"models/User.js:22","message":"user pre-save entry","data":{"isModifiedPassword":true,"nextType":"object"},"timestamp":1774595914202}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"models/User.js:27","message":"user pre-save before next","data":{"nextType":"object"},"timestamp":1774595914409}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H4","location":"controllers/auth.js:92","message":"register catch","data":{"errorMessage":"next is not a function","errorName":"TypeError"},"timestamp":1774595914411}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H4","location":"controllers/auth.js:46","message":"register entry","data":{"hasName":true,"hasEmail":true,"hasPassword":true,"role":"Admin"},"timestamp":1774600591317}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"controllers/auth.js:69","message":"before User.create","data":{"role":"Admin"},"timestamp":1774600591478}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H4","location":"controllers/auth.js:46","message":"register entry","data":{"hasName":true,"hasEmail":true,"hasPassword":true,"role":"Employee"},"timestamp":1774600804116}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H4","location":"controllers/auth.js:46","message":"register entry","data":{"hasName":true,"hasEmail":true,"hasPassword":true,"role":"Employee"},"timestamp":1774600827370}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"controllers/auth.js:69","message":"before User.create","data":{"role":"Employee"},"timestamp":1774600827409}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H4","location":"controllers/auth.js:46","message":"register entry","data":{"hasName":true,"hasEmail":true,"hasPassword":true,"role":"Employee"},"timestamp":1774601079830}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H4","location":"controllers/auth.js:46","message":"register entry","data":{"hasName":true,"hasEmail":true,"hasPassword":true,"role":"Employee"},"timestamp":1774601139338}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"controllers/auth.js:69","message":"before User.create","data":{"role":"Employee"},"timestamp":1774601139433}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H4","location":"controllers/auth.js:46","message":"register entry","data":{"hasName":true,"hasEmail":true,"hasPassword":true,"role":"Admin"},"timestamp":1774601191144}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"controllers/auth.js:69","message":"before User.create","data":{"role":"Admin"},"timestamp":1774601191201}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H4","location":"controllers/auth.js:46","message":"register entry","data":{"hasName":true,"hasEmail":true,"hasPassword":true,"role":"HR"},"timestamp":1774601985374}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"controllers/auth.js:69","message":"before User.create","data":{"role":"HR"},"timestamp":1774601985452}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H4","location":"controllers/auth.js:46","message":"register entry","data":{"hasName":true,"hasEmail":true,"hasPassword":true,"role":"Admin"},"timestamp":1774777906232}
+{"sessionId":"38187b","runId":"pre-fix","hypothesisId":"H1","location":"controllers/auth.js:69","message":"before User.create","data":{"role":"Admin"},"timestamp":1774777906436}

@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+*/node_modules/
+*/*/node_modules/
+
+# Next.js & Build Outputs
+.next/
+*/.next/
+out/
+build/
+dist/
+
+# Python / AI
+__pycache__/
+*/__pycache__/
+*/*/__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+*.env
+last_error.log
+
+# Uploads & Temp files
+uploads/
+*/uploads/
+scratch/
+*/scratch/
+
+# Backup folders and archives
+.git_backup/
+*/.git_backup/
+*/*/.git_backup/
+zip/
+hrms-front-main/
+hrms-ai-main/
+*.zip
+.DS_Store
+Thumbs.db
