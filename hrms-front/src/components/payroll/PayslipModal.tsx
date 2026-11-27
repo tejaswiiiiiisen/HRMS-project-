@@ -41,7 +41,7 @@ export default function PayslipModal({ isOpen, record, onClose }: PayslipModalPr
             const pdfHtmlString = `
                 <div style="padding: 40px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #111827; background-color: #ffffff;">
                     <div style="text-align: center; border-bottom: 2px solid #e5e7eb; padding-bottom: 20px; margin-bottom: 30px;">
-                        <h1 style="font-size: 28px; font-weight: 900; margin: 0; text-transform: uppercase; color: #111827;">${payslip.companyName || 'HRMS Portal'}</h1>
+                        <h1 style="font-size: 28px; font-weight: 900; margin: 0; text-transform: uppercase; color: #111827;">HRMS Portal</h1>
                         <p style="color: #6b7280; font-size: 14px; margin-top: 8px;">Payslip for the month of ${currentMonth}</p>
                     </div>
                     <table style="width: 100%; margin-bottom: 30px; font-size: 14px;">
@@ -146,7 +146,7 @@ export default function PayslipModal({ isOpen, record, onClose }: PayslipModalPr
                 {/* Body (UI Preview) */}
                 <div className="p-6 md:p-8">
                     <div className="text-center border-b border-gray-200 dark:border-gray-800 pb-6 mb-6 transition-colors">
-                        <h1 className="text-2xl font-black text-gray-900 dark:text-white tracking-tight uppercase transition-colors">{payslip.companyName || 'HRMS Portal'}</h1>
+                        <h1 className="text-2xl font-black text-gray-900 dark:text-white tracking-tight uppercase transition-colors">HRMS Portal</h1>
                         <p className="text-sm text-gray-500 dark:text-gray-400 font-medium transition-colors">Payslip for the month of {currentMonth}</p>
                     </div>
                     
