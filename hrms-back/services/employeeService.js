@@ -154,6 +154,9 @@ exports.getEmployees = async (user, queryParams) => {
  * Fetches a single employee profile.
  */
 exports.getEmployeeById = async (targetId, requestingUser) => {
+    if (!mongoose.Types.ObjectId.isValid(targetId)) {
+        throw new AppError('Invalid employee ID', 400);
+    }
     const userRole = requestingUser.role?.toLowerCase();
     if (userRole === 'employee' && requestingUser.id !== targetId) {
         throw new AppError('Access Denied: You can only view your own profile', 403);
@@ -432,8 +435,9 @@ exports.uploadCertificate = async (targetId, file, requestingUser) => {
  * Only the user themselves can upload/change their own profile photo.
  */
 exports.uploadPhoto = async (targetId, file, requestingUser) => {
-    // Self-only enforcement: only the user can change their own photo
-    if (requestingUser.id !== targetId) {
+    // Only the employee themselves, or HR/Admin/SuperAdmin can change profile photo
+    const isPrivileged = ['admin', 'hr', 'superadmin'].includes(requestingUser.role?.toLowerCase());
+    if (!isPrivileged && requestingUser.id !== targetId) {
         throw new AppError('Access Denied: You can only upload your own profile photo', 403);
     }
 
@@ -474,7 +478,8 @@ exports.uploadPhoto = async (targetId, file, requestingUser) => {
  * Only the user themselves can remove their own profile photo.
  */
 exports.deletePhoto = async (targetId, requestingUser) => {
-    if (requestingUser.id !== targetId) {
+    const isPrivileged = ['admin', 'hr', 'superadmin'].includes(requestingUser.role?.toLowerCase());
+    if (!isPrivileged && requestingUser.id !== targetId) {
         throw new AppError('Access Denied: You can only remove your own profile photo', 403);
     }
 
